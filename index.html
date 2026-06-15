@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Pride — A Celebration Just for You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --ink: #0B0F1A;
+  --teal: #4ECDC4;
+  --lavender: #9B72CF;
+  --gold: #F5C842;
+  --blush: #E86FA0;
+  --sage: #7BC67E;
+  --sky: #6BB8E8;
+  --bg: #F8F6F2;
+  --surface: #FFFFFF;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+#dna-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero-name {
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-name span {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--blush), var(--lavender), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-tagline {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  max-width: 480px;
+  line-height: 1.6;
+  margin: 0 auto 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.3);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  z-index: 2;
+  animation: bounce 2s ease infinite 2s;
+}
+
+/* SHARED */
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lavender);
+  margin-bottom: 1rem;
+}
+
+.big-statement {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.big-statement em {
+  font-style: normal;
+  color: var(--blush);
+}
+
+/* SCIENCE SECTION */
+#science {
+  background: var(--surface);
+  padding: 6rem 2rem;
+}
+
+#science .inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.flip-hint-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(11,15,26,0.3);
+  margin: 1rem 0 2rem;
+}
+
+.science-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* FLIP CARD */
+.flip-card {
+  perspective: 1000px;
+  height: 230px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1.75rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.flip-card-front {
+  background: var(--surface);
+  border: 1px solid rgba(11,15,26,0.1);
+}
+
+.flip-card-back {
+  background: var(--ink);
+  border: 1px solid rgba(255,255,255,0.08);
+  transform: rotateY(180deg);
+  justify-content: center;
+}
+
+.card-accent {
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 16px 0 0 16px;
+}
+
+.card-icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+}
+
+.card-body {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: rgba(11,15,26,0.58);
+  flex: 1;
+}
+
+.flip-hint {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(11,15,26,0.25);
+  margin-top: 0.75rem;
+}
+
+.back-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.back-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.7);
+}
+
+/* SPECTRUM */
+#spectrum {
+  padding: 6rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.spectrum-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #E86FA0, #F5C842, #7BC67E, #4ECDC4, #6BB8E8, #9B72CF);
+  margin: 2rem 0;
+}
+
+.spectrum-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: rgba(11,15,26,0.4);
+  margin-top: 0.5rem;
+}
+
+.letter-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(11,15,26,0.72);
+  margin-bottom: 1.25rem;
+}
+
+/* DARK SECTION */
+#microscope {
+  background: var(--ink);
+  padding: 6rem 2rem;
+  color: #fff;
+}
+
+#microscope .inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+#microscope .section-label { color: var(--gold); }
+
+.mono-quote {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  line-height: 1.8;
+  color: rgba(255,255,255,0.75);
+  border-left: 3px solid var(--teal);
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+}
+
+.mono-quote strong {
+  color: var(--teal);
+  font-weight: 400;
+}
+
+/* MOOD */
+.mood-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.mood-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  width: 100%;
+  margin-bottom: 0.25rem;
+}
+
+.mood-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.5);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  padding: 0.45rem 1rem;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mood-btn:hover,
+.mood-btn.active {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: rgba(78,205,196,0.08);
+}
+
+#mood-response {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 1.25rem;
+  line-height: 1.7;
+  min-height: 2rem;
+  transition: opacity 0.3s ease;
+}
+
+/* CONFETTI BTN */
+.celebrate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.875rem 1.75rem;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 2rem;
+}
+
+.celebrate-btn:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: var(--teal);
+  color: var(--teal);
+  transform: scale(1.03);
+}
+
+/* LETTER */
+#letter {
+  padding: 6rem 2rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.letter-paper {
+  background: var(--surface);
+  border: 1px solid rgba(11,15,26,0.08);
+  border-radius: 20px;
+  padding: 3rem;
+  position: relative;
+  transition: box-shadow 0.4s ease;
+}
+
+.letter-paper:hover {
+  box-shadow: 0 0 0 2px rgba(155,114,207,0.2), 0 24px 60px rgba(11,15,26,0.07);
+}
+
+.letter-paper::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 40px; right: 40px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blush), var(--lavender), var(--teal));
+  border-radius: 0 0 4px 4px;
+}
+
+.letter-sig {
+  font-family: 'Space Mono', monospace;
+  font-style: italic;
+  font-size: 0.875rem;
+  color: rgba(11,15,26,0.4);
+  margin-top: 2rem;
+}
+
+/* TOAST */
+#egg-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--ink);
+  color: #fff;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 99px;
+  border: 1px solid var(--teal);
+  z-index: 9998;
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#egg-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  font-size: 0.75rem;
+  color: rgba(11,15,26,0.3);
+  letter-spacing: 0.05em;
+}
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes bounce {
+  0%,100% { transform:translateX(-50%) translateY(0); }
+  50%      { transform:translateX(-50%) translateY(8px); }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg) translateX(var(--drift));
+    opacity: 0;
+  }
+}
+
+@media (max-width:600px) {
+  .letter-paper { padding: 2rem 1.25rem; }
+  .flip-card { height: 260px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="dna-canvas"></canvas>
+  <div class="hero-content">
+    <p class="eyebrow">Happy Pride Month, Saran &middot; June 2026</p>
+    <h1 class="hero-name">You are<br><span>extraordinary.</span></h1>
+    <p class="hero-tagline">Written in your DNA, evident in every cell &mdash; who you are is not an accident. It&apos;s a masterpiece.</p>
+  </div>
+  <div class="scroll-hint">&#8595; scroll to celebrate &#8595;</div>
+</section>
+
+<!-- SCIENCE -->
+<div id="science">
+  <div class="inner">
+    <p class="section-label reveal">The Biology of Being You</p>
+    <h2 class="big-statement reveal">Science has always known<br><em>diversity is a feature.</em></h2>
+    <p class="flip-hint-text reveal">tap any card to flip it</p>
+
+    <div class="science-grid">
+
+      <div class="flip-card reveal" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-accent" style="background:var(--blush);"></div>
+            <span class="card-icon">&#x1F9EC;</span>
+            <div class="card-title">Variation is evolution&apos;s engine</div>
+            <p class="card-body">In every genome studied, diversity is what drives adaptation. Nature never found a single &ldquo;optimal&rdquo; design &mdash; it found infinite ones.</p>
+            <span class="flip-hint">flip for more &rarr;</span>
+          </div>
+          <div class="flip-card-back">
+            <p class="back-label" style="color:var(--blush);">Fun fact</p>
+            <p class="back-text">The human genome has ~3 billion base pairs, and no two people share the same sequence. Uniqueness is not a bug &mdash; it is the whole point of sexual reproduction.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card reveal" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-accent" style="background:var(--teal);"></div>
+            <span class="card-icon">&#x1F98B;</span>
+            <div class="card-title">Same-sex behavior across the animal kingdom</div>
+            <p class="card-body">Documented in over 1,500 species &mdash; from bonobos to albatrosses to clownfish. What humans once called unnatural, biology called Tuesday.</p>
+            <span class="flip-hint">flip for more &rarr;</span>
+          </div>
+          <div class="flip-card-back">
+            <p class="back-label" style="color:var(--teal);">In the wild</p>
+            <p class="back-text">~31% of Laysan albatross pairs on Oahu are female&ndash;female, raising chicks successfully. Nature has been running this experiment for a very long time.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card reveal" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-accent" style="background:var(--lavender);"></div>
+            <span class="card-icon">&#x1F9E0;</span>
+            <div class="card-title">Complex traits, complex beauty</div>
+            <p class="card-body">Sexual orientation emerges from the rich interplay of genetics, development, and environment. The science is nuanced &mdash; just like you.</p>
+            <span class="flip-hint">flip for more &rarr;</span>
+          </div>
+          <div class="flip-card-back">
+            <p class="back-label" style="color:var(--lavender);">The research</p>
+            <p class="back-text">A 2019 genome-wide study found thousands of genetic variants each with tiny effects on same-sex behavior &mdash; all interacting with each other and the environment. Complexity all the way down.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card reveal" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-accent" style="background:var(--gold);"></div>
+            <span class="card-icon">&#x1F331;</span>
+            <div class="card-title">Epigenetics: you shape your expression</div>
+            <p class="card-body">Your genes are the score; you&apos;re the performer. Coming out is an act of biological self-expression &mdash; turning up the volume on who you actually are.</p>
+            <span class="flip-hint">flip for more &rarr;</span>
+          </div>
+          <div class="flip-card-back">
+            <p class="back-label" style="color:var(--gold);">Deep cut</p>
+            <p class="back-text">Epigenetic marks can change with lived experience &mdash; your environment literally rewrites how your genome is read. Who you become shapes your biology in return.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SPECTRUM -->
+<div id="spectrum">
+  <p class="section-label reveal">Across the Spectrum</p>
+  <p class="big-statement reveal">Light doesn&apos;t pick one wavelength.<br>Neither does life.</p>
+  <div class="spectrum-bar reveal"></div>
+  <div class="spectrum-label-row reveal">
+    <span>infrared</span>
+    <span>visible light</span>
+    <span>ultraviolet</span>
+  </div>
+  <p class="letter-text reveal" style="margin-top:2rem; max-width:600px;">
+    The pride flag borrows from the same electromagnetic spectrum that powers photosynthesis, drives vision, and makes the world visible. You exist in the full bandwidth of human experience &mdash; and that&apos;s worth celebrating.
+  </p>
+</div>
+
+<!-- DARK NOTE -->
+<div id="microscope">
+  <div class="inner">
+    <p class="section-label reveal">A Note from Your Friend</p>
+    <div class="mono-quote reveal">
+      The way you told me &mdash; <strong>that quiet, specific courage</strong> &mdash;<br>
+      I keep thinking about it. You picked your moment,<br>
+      you trusted me, and I&apos;m so glad you did.<br><br>
+      I can&apos;t hand you something in person right now.<br>
+      So I built you this instead.
+    </div>
+
+    <div class="mood-bar reveal">
+      <span class="mood-label">how are you feeling right now?</span>
+      <button class="mood-btn active" onclick="setMood(this,'proud')">&#x2728; proud</button>
+      <button class="mood-btn" onclick="setMood(this,'overwhelmed')">&#x1F30A; overwhelmed</button>
+      <button class="mood-btn" onclick="setMood(this,'focused')">&#x1F52C; focused</button>
+      <button class="mood-btn" onclick="setMood(this,'grateful')">&#x1F499; grateful</button>
+    </div>
+    <p id="mood-response">good. carry that.</p>
+
+    <button class="celebrate-btn" onclick="launchConfetti()">&#x1F389; Make it rain</button>
+  </div>
+</div>
+
+<!-- LETTER -->
+<section id="letter">
+  <p class="section-label reveal">For You, Specifically</p>
+  <div class="letter-paper reveal">
+    <p class="letter-text">
+      You spend your days studying how life works but computationally&mdash; the data involved in it, the field work behind it, the architecture that builds every organism that has ever existed. You understand better than most that the living world is not simple. It is layered, adaptive, beautifully weird.
+    </p>
+    <p class="letter-text">
+      And yet you are the most interesting specimen in any room you walk into.
+    </p>
+    <p class="letter-text">
+      Coming out takes something that no textbook names, a particular kind of bravery that lives between the facts. I&apos;m proud of you. I&apos;m proud to know you. I&apos;m proud that you let me in.
+    </p>
+    <p class="letter-text">
+      And I know right now, things, academically or the universe in general &mdash; are not exactly cooperating. That&apos;s okay. Academics is mostly trying till the magic happens. But being human is also important. You do not have to have it all figured out. We will figure it out. Distance is just a coordinate, not a limit.
+    </p>
+    <p class="letter-text">
+      Also, for the record &mdash; I am your first girlfriend. Technically. Historically. Citation needed, but I am claiming it. You can put me in the acknowledgements lol.
+    </p>
+    <p class="letter-text">
+      Happy Pride. You belong in it. The world is richer for you being exactly as you are. &#x1F308;
+    </p>
+    <p class="letter-sig">&mdash; with love, Jyo, across the distance &#x1F499;</p>
+  </div>
+</section>
+
+<div id="egg-toast">&#x1F9EC; hello, biology nerd. you&apos;re loved.</div>
+
+<footer>Made with biology &amp; affection &middot; Pride 2026</footer>
+
+<script>
+/* DNA CANVAS */
+const canvas = document.getElementById('dna-canvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const COLORS = ['#E86FA0','#F5C842','#7BC67E','#4ECDC4','#6BB8E8','#9B72CF'];
+let t = 0;
+
+function drawDNA() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+  const amplitude = Math.min(canvas.width * 0.12, 120);
+  const helixH = canvas.height * 0.85;
+  const startY = cy - helixH / 2;
+  const steps = 80;
+
+  for (let i = 0; i <= steps; i++) {
+    const progress = i / steps;
+    const y = startY + progress * helixH;
+    const phase = progress * Math.PI * 6 + t;
+    const x1 = cx + Math.cos(phase) * amplitude;
+    const x2 = cx + Math.cos(phase + Math.PI) * amplitude;
+
+    if (i % 4 === 0) {
+      const colorIndex = Math.floor((progress * 6 + t * 0.5) % 6);
+      const c = COLORS[colorIndex];
+      ctx.beginPath();
+      ctx.moveTo(x1, y);
+      ctx.lineTo(x2, y);
+      ctx.strokeStyle = c + '88';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x1, y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = c;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x2, y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS[(colorIndex + 3) % 6];
+      ctx.fill();
+    }
+  }
+
+  for (let strand = 0; strand < 2; strand++) {
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const progress = i / steps;
+      const y = startY + progress * helixH;
+      const phase = progress * Math.PI * 6 + t;
+      const x = cx + Math.cos(phase + (strand === 0 ? 0 : Math.PI)) * amplitude;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+  }
+
+  for (let p = 0; p < 30; p++) {
+    const px = (Math.sin(t * 0.3 + p * 1.7) * 0.5 + 0.5) * canvas.width;
+    const py = (Math.cos(t * 0.2 + p * 2.3) * 0.5 + 0.5) * canvas.height;
+    ctx.beginPath();
+    ctx.arc(px, py, 1.5 + Math.sin(t + p) * 0.5, 0, Math.PI * 2);
+    ctx.fillStyle = COLORS[p % 6] + '44';
+    ctx.fill();
+  }
+
+  t += 0.015;
+  requestAnimationFrame(drawDNA);
+}
+drawDNA();
+
+/* SCROLL REVEAL */
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(function(el) { observer.observe(el); });
+
+/* MOOD */
+var moodMessages = {
+  proud: 'good. carry that.',
+  overwhelmed: "that's allowed. breathe. the data will still be there tomorrow. so will I.",
+  focused: "that's your superpower. the world needs people who look closely.",
+  grateful: 'same. genuinely, same.'
+};
+
+function setMood(btn, mood) {
+  document.querySelectorAll('.mood-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var resp = document.getElementById('mood-response');
+  resp.style.opacity = '0';
+  setTimeout(function() {
+    resp.textContent = moodMessages[mood] || '';
+    resp.style.opacity = '1';
+  }, 200);
+}
+
+/* CONFETTI */
+function launchConfetti() {
+  var colors = ['#E86FA0','#F5C842','#7BC67E','#4ECDC4','#6BB8E8','#9B72CF','#ffffff'];
+  for (var i = 0; i < 140; i++) {
+    (function(delay) {
+      setTimeout(function() {
+        var piece = document.createElement('div');
+        var color = colors[Math.floor(Math.random() * colors.length)];
+        var size = 6 + Math.random() * 9;
+        var left = Math.random() * 100;
+        var drift = (Math.random() - 0.5) * 240;
+        var duration = 1800 + Math.random() * 2200;
+        piece.style.cssText = 'position:fixed;left:' + left + 'vw;top:-20px;width:' + size + 'px;height:' + size + 'px;background:' + color + ';border-radius:' + (Math.random() > 0.5 ? '50%' : '2px') + ';pointer-events:none;z-index:9999;--drift:' + drift + 'px;animation:fall ' + duration + 'ms linear forwards;opacity:0.9;';
+        document.body.appendChild(piece);
+        setTimeout(function() { piece.remove(); }, duration + 100);
+      }, delay);
+    })(Math.random() * 700);
+  }
+}
+
+/* EASTER EGG */
+var keyBuffer = '';
+var toast = document.getElementById('egg-toast');
+document.addEventListener('keydown', function(e) {
+  keyBuffer = (keyBuffer + e.key).slice(-3).toLowerCase();
+  if (keyBuffer === 'jyo') {
+    toast.classList.add('show');
+    launchConfetti();
+    setTimeout(function() { toast.classList.remove('show'); }, 3500);
+    keyBuffer = '';
+  }
+});
+</script>
+</body>
+</html>
